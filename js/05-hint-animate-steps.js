@@ -130,7 +130,7 @@ function hHintStep4(brd, msg, c, near, move, remain, fs, lblY, Rox, oy, dotPx, g
     +'left:'+boxX+'px;top:'+boxY+'px;width:'+boxW+'px;height:'+boxH+'px;z-index:1;';
   brd.appendChild(boxEl);
 
-  hMakeLbl(brd, Math.round(Rox + step * 5 + gap * 2), Math.round(oy + step * 0.2),
+  hMakeLbl(brd, Rox, Math.round(c.topMargin * 0.15),
     '10', '#ff6600', 'hTenLbl', Math.round(fs * 1.3));
 
   var mnEl = hintEl('hMoveNum');

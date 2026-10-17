@@ -20,3 +20,20 @@
 #battle-settings select{font:inherit;padding:8px;border:1px solid #b9aa8d;border-radius:8px;}
 @media(min-width:1500px) and (min-height:850px){.battle-wing{width:256px;height:326px;bottom:68px;}.battle-wing canvas{width:256px;height:288px;}.battle-wing-left{left:28px;}.battle-wing-right{right:28px;}}
 @media(max-width:959px),(max-height:539px),(max-aspect-ratio:4/3){#ninja-battle{display:none!important;}}
+
+/* Course completion brings the battle into focus while results are prepared. */
+.battle-finale{display:none;}
+#ninja-battle.is-finishing{z-index:10000;background:#141e2b;pointer-events:auto;}
+#ninja-battle.is-finishing .battle-finale{display:flex;position:absolute;top:calc(50% - 200px);left:16px;right:16px;align-items:center;flex-direction:column;gap:12px;text-align:center;color:#fff5cd;}
+.battle-finale strong{font-size:clamp(28px,4vw,48px);line-height:1.2;text-shadow:0 3px 0 #765020;}
+.battle-finale span{font-size:clamp(18px,2vw,24px);font-weight:800;color:#fff;}
+#ninja-battle.is-finishing .battle-wing{bottom:calc(50% - 140px);}
+#ninja-battle.is-finishing .battle-wing-left{left:calc(50% - 240px);}
+#ninja-battle.is-finishing .battle-wing-right{right:calc(50% - 240px);}
+#ninja-battle.is-finishing .battle-caption,#ninja-battle.is-finishing .battle-enemy-info{color:#fff5cd;font-size:16px;}
+#ninja-battle.is-finishing .battle-enemy-info{display:none;}
+@media(min-width:1500px) and (min-height:850px){
+  #ninja-battle.is-finishing .battle-finale{top:calc(50% - 255px);}
+  #ninja-battle.is-finishing .battle-wing-left{left:calc(50% - 300px);}
+  #ninja-battle.is-finishing .battle-wing-right{right:calc(50% - 300px);}
+}

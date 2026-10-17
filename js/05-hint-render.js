@@ -11,8 +11,12 @@ function hintDraw() {
   msg.textContent = '';
 
   var W = hintBoardW();
-  var dotPx = Math.max(14, Math.min(24, Math.round(W / 22)));
-  var gap   = Math.max(3,  Math.round(dotPx * 0.25));
+  // Reserve a visible gutter between two complete five-column groups.
+  var gutter = Math.max(20, Math.min(40, W * 0.12));
+  var groupW = (W - 24 - gutter) / 2;
+  var heightLimit = Math.floor((brd.clientHeight - 24) / 8.5);
+  var dotPx = Math.max(6, Math.min(24, heightLimit, Math.floor(groupW / 6.2)));
+  var gap   = Math.max(2, Math.round(dotPx * 0.25));
   var step  = dotPx + gap;
   var fs    = Math.max(12, Math.round(dotPx * 0.9));
 
@@ -23,8 +27,9 @@ function hintDraw() {
   var move    = 10 - near;
   var remain  = other - move;
 
-  var Aox = Math.round(W * 0.04);
-  var Box = Math.round(W * 0.54);
+  var groupSpan = dotPx * 5 + gap * 4;
+  var Aox = Math.round((W / 2 - groupSpan) / 2);
+  var Box = Math.round(W / 2 + (W / 2 - groupSpan) / 2);
   var Lox = nearIsB ? Aox : Box;
   var Rox = nearIsB ? Box : Aox;
   var topMargin = Math.round(fs * 2.0);

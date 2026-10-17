@@ -16,6 +16,8 @@ function toggleHint() {
   var box = document.getElementById('hint-box');
   var btn = document.getElementById('hint-btn');
   hintVisible = !hintVisible;
+  // Release the narrow battle hint panel before measuring the teaching board.
+  if (typeof NinjaBattle !== 'undefined') NinjaBattle.sync();
   box.style.display = hintVisible ? 'block' : 'none';
   btn.textContent = hintVisible ? '💡 ヒントをかくす' : '💡 ヒントをみる';
   if (hintVisible && hintStep === 0) hintDraw();

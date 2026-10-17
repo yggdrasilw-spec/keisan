@@ -1,7 +1,7 @@
 // Battle observes accepted learning events; it never changes scoring or timing.
 (function () {
   'use strict';
-  var state=null, root, left, right, hp, name, caption, skip, result;
+  var state=null, root, left, right, hp, name, caption, skip, result, finale;
   var animation=null, raf=0, syncRaf=0, finishTimer=0, pending=null, unavailable=false;
   var lastEnemy={};
   var enemies={
@@ -195,7 +195,7 @@
   function complete(){
     if(!pending)return;
     var p=pending;pending=null;clearTimeout(finishTimer);finishTimer=0;animation=null;
-    skip.hidden=true;stopDraw();
+    skip.hidden=true;root.classList.remove('is-finishing');root.setAttribute('aria-hidden','true');stopDraw();
     if(p.session===sess&&_currentScreen==='practice'){state.ended=true;p.done();}
   }
   function finish(completed,done){
@@ -207,14 +207,17 @@
     sync();update();
     if(!state.outcome||root.hidden){state.ended=true;return false;}
     pending={session:sess,done:done};
-    animation={type:state.outcome,start:performance.now(),duration:quiet()?350:2400};
+    finale.querySelector('strong').textContent=state.outcome==='win'?(sessMode==='kotsu'?'修行達成！':'コースクリア！'):'修行おわり！';
+    finale.querySelector('span').textContent=state.outcome==='win'?(sessMode==='kotsu'?'師範に いちれい！':state.enemy[1]+'を たおした！'):'煙玉で たいきゃく！';
+    root.classList.add('is-finishing');root.removeAttribute('aria-hidden');
+    animation={type:state.outcome,start:performance.now(),duration:quiet()?350:1400};
     skip.hidden=false;skip.textContent='結果へ進む ›';
     // Watchdog also resolves when requestAnimationFrame is throttled.
-    finishTimer=setTimeout(complete,quiet()?400:2550);update();startDraw();return true;
+    finishTimer=setTimeout(complete,quiet()?400:1550);update();startDraw();return true;
   }
   function cancel(reset){
     clearTimeout(finishTimer);finishTimer=0;pending=null;animation=null;stopDraw();
-    if(root)root.hidden=true;if(skip)skip.hidden=true;
+    if(root){root.hidden=true;root.classList.remove('is-finishing');root.setAttribute('aria-hidden','true');}if(skip)skip.hidden=true;
     var p=document.getElementById('practice');if(p){p.classList.remove('battle-layout');p.style.removeProperty('--battle-offset');}
     if(reset)state=null;
   }
@@ -223,6 +226,7 @@
   function init(){
     root=document.createElement('div');root.id='ninja-battle';root.hidden=true;root.setAttribute('aria-hidden','true');
     root.innerHTML='<div class="battle-wing battle-wing-left"><canvas width="96" height="108"></canvas><div class="battle-caption"></div></div><div class="battle-wing battle-wing-right"><div class="battle-enemy-info"><span></span><small>修行の進みぐあい</small><div class="battle-hp"><span></span></div></div><canvas width="96" height="108"></canvas></div>';
+    finale=document.createElement('div');finale.className='battle-finale';finale.setAttribute('role','status');finale.innerHTML='<strong></strong><span></span>';root.appendChild(finale);
     document.body.appendChild(root);left=root.querySelector('.battle-wing-left canvas');right=root.querySelector('.battle-wing-right canvas');
     name=root.querySelector('.battle-enemy-info>span');hp=root.querySelector('.battle-hp span');caption=root.querySelector('.battle-caption');
     skip=document.createElement('button');skip.type='button';skip.id='battle-skip';skip.hidden=true;skip.onclick=complete;document.body.appendChild(skip);
@@ -242,7 +246,7 @@
     new ResizeObserver(scheduleSync).observe(document.querySelector('.practice-answer-panel'));
   }
   window.NinjaBattle={
-    feedbackDelay:function(){return root&&!root.hidden&&!quiet()?1200:0;},
+    feedbackDelay:function(){return root&&!root.hidden&&!quiet()?(sess.idx===sess.queue.length-1?600:1200):0;},
     prepare:function(){safe(prepare);},
     question:function(){safe(question);},answer:function(ok){safe(function(){answer(ok);});},miss:function(){safe(miss);},
     finish:function(completed,done){return safe(function(){return finish(completed,done);});},leave:function(){safe(leave);},
