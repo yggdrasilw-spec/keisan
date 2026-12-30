@@ -215,7 +215,7 @@ body.booting #app {
 ══════════════════════════════════════════ -->
 <div id="home" class="sc on">
   <header class="hdr dojo-heading"><span class="dojo-seal" aria-hidden="true">忍</span><div><div class="dojo-eyebrow">たしざん道場</div><h1 class="hdr-t">たしざん にんじゃ</h1>
-<span data-edu-feedback="edu-app-20" data-edu-title="足し算忍者（完全版）" data-edu-version="265f1e7" data-edu-compact=""></span>
+<span data-edu-feedback="edu-app-20" data-edu-title="足し算忍者（完全版）" data-edu-version="portfolio-review4-df68dffe2" data-edu-teacher-review="portfolio-20" data-edu-compact=""></span>
 <p class="hdr-s">きょうの しゅぎょうを えらぼう</p></div></header>
   <div class="dojo-home-workspace">
     <aside class="dojo-hero"><div class="dojo-hero-copy"><span>にんじゃの道</span><h2>一問ずつ、強くなる。</h2></div><img src="./img/ninja_1.png" alt="赤いはちまきの忍者" class="dojo-hero-image">
@@ -1086,6 +1086,16 @@ createNinjaPresetUrl=function(){LessonShare.open();};
 },0);});
 </script>
 
+<script data-edu-teacher-adapter>
+// edu-teacher-adapter:begin
+window.eduTeacherContext = () => {
+  const el = selector => document.querySelector(selector);
+  const unit = el(".sc.on")?.id;
+  const unitId = ["home", "kiso-home", "course-select", "practice", "result", "settings"].includes(unit) ? unit : undefined;
+  return {state: unit === 'practice' ? "question" : "entry", unit: unitId};
+};
+// edu-teacher-adapter:end
+</script>
 <script type="module" data-edu-feedback-loader src="https://yggdrasilw-spec.github.io/sonohoka/edu-feedback/v1/feedback.mjs"></script>
 </body>
 </html>
